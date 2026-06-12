@@ -1,0 +1,23 @@
+@if (loading) {
+  <div class="result-placeholder">
+    <div class="spinner"></div>
+    <p class="loading-text">The AI is reading your code and cringing...</p>
+  </div>
+} @else if (error) {
+  <div class="result-error">
+    <span class="error-icon">⚠️</span>
+    <p>{{ error }}</p>
+  </div>
+} @else if (content) {
+  <div class="result-panel">
+    <div class="result-toolbar">
+      <span class="result-label">AI Feedback</span>
+      <button class="copy-btn" (click)="copyToClipboard()">
+        {{ copySuccess ? '✅ Copied!' : '📋 Copy' }}
+      </button>
+    </div>
+    <div class="result-body">
+      <markdown [data]="content" />
+    </div>
+  </div>
+}

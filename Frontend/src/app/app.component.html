@@ -1,0 +1,22 @@
+<header class="app-header">
+  <div class="header-inner">
+    <h1 class="app-title">🔥 Roast My Code</h1>
+    <p class="app-subtitle">Paste your code. Brace for impact.</p>
+  </div>
+</header>
+
+<main class="app-main">
+  <section class="panel">
+    <app-code-editor (roastRequested)="onRoastRequested($event)" />
+  </section>
+
+  @if (loading || resultContent || error) {
+    <section class="panel">
+      <app-roast-result
+        [content]="resultContent"
+        [loading]="loading"
+        [error]="error"
+      />
+    </section>
+  }
+</main>

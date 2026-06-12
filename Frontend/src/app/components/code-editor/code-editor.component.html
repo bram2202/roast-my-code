@@ -1,0 +1,31 @@
+<div class="editor-panel">
+  <div class="editor-toolbar">
+    <label for="language-select" class="toolbar-label">Language</label>
+    <select id="language-select" [(ngModel)]="language" class="language-select">
+      @for (lang of languages; track lang.value) {
+        <option [value]="lang.value">{{ lang.label }}</option>
+      }
+    </select>
+  </div>
+
+  <textarea
+    class="code-textarea"
+    [(ngModel)]="code"
+    placeholder="Paste your code here and brace yourself..."
+    spellcheck="false"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+  ></textarea>
+
+  <div class="editor-footer">
+    <span class="char-count">{{ code.length }} chars</span>
+    <button
+      class="roast-btn"
+      (click)="submit()"
+      [disabled]="!code.trim()"
+    >
+      🔥 Roast My Code
+    </button>
+  </div>
+</div>
